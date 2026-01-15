@@ -1,0 +1,49 @@
+package com.infotech.entity;
+
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "categories")
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+public class Category {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  private Long contactno;
+
+  private String name;
+  private String email;
+  private String username;
+  private String password;
+  private String designation;
+  private String status;
+  private Long adharNo;
+  private String gender;
+
+  @OneToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "profile_id", nullable = true)
+  @JsonIgnore
+  private ProfilePicture pic;
+
+  @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
+  @JsonIgnore
+  private List<UserGuardAssignment> assignments;
+}
